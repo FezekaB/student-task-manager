@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main>
+
+        <!-- Authentication Section -->
+        <section id="authSection" class="auth-layout">
+
+            <!-- Left Welcome Panel -->
+            <div class="welcome-panel">
+                <p class="welcome-label">YOUR STUDY SPACE</p>
+
+                <h1>Student<br>Task Manager</h1>
+
+                <h2>Make every study day count.</h2>
+
+                <p>
+                    Keep track of your assignments, organise your deadlines
+                    and stay on top of your academic goals.
+                </p>
+
+                <div class="welcome-decoration">
+                    <span>Plan</span>
+                    <span>Organise</span>
+                    <span>Achieve</span>
+                </div>
+            </div>
+
+            <!-- Right Authentication Area -->
+            <div class="auth-card-area">
+
+                <!-- Login Section -->
+                <section class="login-section auth-card">
+
+                    <h2>Welcome Back!</h2>
+                    <p>We're happy to see you again.</p>
+
+                    <form id="loginForm">
+
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail"
+                               placeholder="Enter your email" required>
+                               
+                        <label for="loginPassword">Password</label>
+
+                        <div class="password-wrapper">
+                        <input type="password" id="loginPassword"
+                               placeholder="Enter your password" required>
+
+                        <button type="button" class="toggle-password"
+                                data-target="loginPassword">Show</button>
+                        </div>
+
+                        <button type="button" id="forgotPasswordButton"
+                                class="forgot-password">
+                            Forgot Password?
+                        </button>
+
+                        <button type="submit">Login</button>
+
+                    </form>
+
+                    <div class="social-login">
+                        <p>Or continue with</p>
+
+                        <button type="button" class="social-button">
+                            Google
+                        </button>
+
+                        <button type="button" class="social-button">
+                            Apple
+                        </button>
+                    </div>
+
+                    <p class="switch-auth">
+                        Don't have an account?
+                        <button type="button" id="showRegisterButton">
+                            Create Account
+                        </button>
+                    </p>
+
+                </section>
+
+                <!-- Forgot Password Section -->
+                 <section class="forgot-section auth-card" hidden>
+
+                    <h2>Forgot Password?</h2>
+                    
+                    <p>Don't worry! Enter your email address and we'll help you reset your password.</p>
+                    
+                    <form id="forgotPasswordForm">
+                        
+                        <label for="forgotEmail">Email Address</label>
+                        
+                        <input type="email" id="forgotEmail"
+                               placeholder="Enter your email address" required>
+                               
+                        <button type="submit">Send Reset Link</button>
+                    
+                    </form>
+                    
+                    <p class="switch-auth">
+                       Remember your password?
+                       
+                       <button type="button" id="backToLoginButton">
+                           Back to Login
+                        </button>
+                    </p>
+                
+                </section>
+
+                <!-- Registration Section -->
+                <section class="register-section auth-card" hidden>
+
+                    <h2>Create Your Account</h2>
+                    <p>Let's get your study space ready.</p>
+
+                    <form id="registerForm">
+
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName"
+                               placeholder="Enter your full name" required>
+
+                        <label for="registerEmail">Email Address</label>
+                        <input type="email" id="registerEmail"
+                               placeholder="Enter your email" required>
+
+                        <label for="registerPassword">Password</label>
+                        
+                        <div class="password-wrapper">
+                        <input type="password" id="registerPassword"
+                               placeholder="At least 8 characters"
+                               required minlength="8">
+
+    <button type="button" class="toggle-password"
+            data-target="registerPassword">Show</button>
+</div>
+
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="password-wrapper">
+                        <input type="password" id="confirmPassword"
+                                placeholder="Enter your password again"
+                                required minlength="8">
+
+                        <button type="button" class="toggle-password"
+                                data-target="confirmPassword">Show</button>
+                        </div>
+
+                        <button type="submit">Create Account</button>
+
+                    </form>
+
+                    <p class="switch-auth">
+                        Already have an account?
+                        <button type="button" id="showLoginButton">
+                            Back to Login
+                        </button>
+                    </p>
+
+                </section>
+
+                <p id="authMessage"></p>
+
+            </div>
+
+        </section>
+
+        <!-- Task Manager Section -->
+        <section id="taskSection" hidden>
+
+            <h2 id="welcomeMessage"></h2>
+
+            <button type="button" id="logoutButton">Logout</button>
+
+            <section class="task-form">
+                <h2>Add a New Task</h2>
+
+                <form id="taskForm">
+                    <label for="taskTitle">Task Name</label>
+                    <input type="text" id="taskTitle"
+                           placeholder="e.g. Study AWS Lambda" required>
+
+                    <label for="taskDeadline">Deadline</label>
+                    <input type="date" id="taskDeadline" required>
+
+                    <button type="submit">Add Task</button>
+                </form>
+            </section>
+
+            <section class="task-list">
+                <h2>My Tasks</h2>
+
+                <div id="tasksContainer">
+                    <p>No tasks added yet.</p>
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

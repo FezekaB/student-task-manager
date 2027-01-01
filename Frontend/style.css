@@ -1,0 +1,506 @@
+
+/* =================================
+   SCRAPBOOK STUDENT TASK MANAGER
+================================= */
+
+/* COLOUR PALETTE */
+
+:root {
+    --background: #f8f0e7;
+    --paper: #fffdf8;
+    --primary: #a889d4;
+    --secondary: #f3c6d6;
+    --accent: #f6d98b;
+    --text: #393044;
+    --muted: #82768a;
+    --shadow: 0 8px 22px rgba(70, 48, 80, 0.13);
+}
+
+/* Different colour palettes */
+
+body[data-theme="pink"] {
+    --primary: #e99ab8;
+    --secondary: #f7d2df;
+    --accent: #f7d98c;
+}
+
+body[data-theme="blue"] {
+    --primary: #76a9d4;
+    --secondary: #c7e1f4;
+    --accent: #f5d58b;
+}
+
+body[data-theme="green"] {
+    --primary: #83b59a;
+    --secondary: #d1e8d7;
+    --accent: #efd99b;
+}
+
+body[data-theme="purple"] {
+    --primary: #a889d4;
+    --secondary: #e2d4f4;
+    --accent: #f3d5a5;
+}
+
+/* GENERAL PAGE */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px;
+
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: var(--text);
+
+    background-color: var(--background);
+    background-image:
+        radial-gradient(#dfd0c3 0.7px, transparent 0.7px);
+    background-size: 18px 18px;
+}
+
+main {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* =================================
+   LOGIN AND CREATE ACCOUNT LAYOUT
+================================= */
+
+.auth-layout {
+    min-height: calc(100vh - 50px);
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+
+    gap: 60px;
+    margin: 0;
+}
+
+/* LEFT WELCOME PANEL */
+
+.welcome-panel {
+    position: relative;
+    padding: 45px 25px;
+}
+
+.welcome-label {
+    display: inline-block;
+    padding: 9px 16px;
+
+    background: var(--accent);
+    border-radius: 5px;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    transform: rotate(-2deg);
+}
+
+.welcome-panel h1 {
+    margin: 25px 0;
+    color: var(--primary);
+
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -2px;
+}
+
+.welcome-panel h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.welcome-panel > p:not(.welcome-label) {
+    max-width: 470px;
+
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* Decorative labels */
+
+.welcome-decoration {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.welcome-decoration span {
+    padding: 12px 18px;
+    background: var(--paper);
+
+    border: 1px solid white;
+    border-radius: 6px;
+
+    box-shadow: var(--shadow);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.welcome-decoration span:nth-child(1) {
+    transform: rotate(-4deg);
+    background: #fff1b9;
+}
+
+.welcome-decoration span:nth-child(2) {
+    transform: rotate(3deg);
+    background: #fce5ed;
+}
+
+.welcome-decoration span:nth-child(3) {
+    transform: rotate(-2deg);
+    background: #e8ddf7;
+}
+
+/* RIGHT AUTHENTICATION AREA */
+
+.auth-card-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* LOGIN AND REGISTRATION CARDS */
+
+.auth-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+
+    padding: 38px;
+
+    background: #fce5ed;
+    border: 3px solid white;
+    border-radius: 12px;
+
+    box-shadow: 0 12px 30px rgba(70, 48, 80, 0.16);
+
+    transform: rotate(0.5deg);
+}
+
+.auth-card::before {
+    content: "";
+    position: absolute;
+
+    top: -13px;
+    left: 42%;
+
+    width: 85px;
+    height: 25px;
+
+    background: var(--accent);
+    opacity: 0.85;
+
+    transform: rotate(-4deg);
+}
+
+.auth-card h2 {
+    margin-top: 8px;
+    margin-bottom: 8px;
+
+    font-size: 1.8rem;
+}
+
+.auth-card > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* REGISTRATION CARD */
+
+.register-section {
+    background: #e5f0e5;
+}
+
+/* FORMS */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+
+    border: 2px solid #e5dce9;
+    border-radius: 8px;
+
+    background: white;
+    color: var(--text);
+    font-size: 14px;
+}
+
+input:focus {
+    outline: 2px solid var(--primary);
+    border-color: var(--primary);
+}
+
+/* BUTTONS */
+
+button {
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--primary);
+    color: white;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 rgba(70, 48, 80, 0.15);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(70, 48, 80, 0.18);
+}
+
+.auth-card form > button {
+    margin-top: 15px;
+    padding: 14px;
+}
+
+/* GOOGLE AND APPLE BUTTONS */
+
+.social-login {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.social-login p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.social-login {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.social-login p {
+    width: 100%;
+}
+
+.social-button {
+    flex: 1;
+    min-width: 100px;
+
+    background: white;
+    color: var(--text);
+
+    border: 1px solid #e5dce9;
+    box-shadow: none;
+}
+
+.social-button:hover {
+    background: #fffdf8;
+}
+
+/* SWITCH BETWEEN LOGIN AND REGISTRATION */
+
+.switch-auth {
+    margin-top: 25px;
+    margin-bottom: 0;
+
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.switch-auth button {
+    display: inline;
+    padding: 4px 6px;
+
+    background: transparent;
+    color: var(--primary);
+
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+/* AUTHENTICATION MESSAGES */
+
+#authMessage {
+    min-height: 20px;
+    margin-top: 15px;
+
+    text-align: center;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* =================================
+   TASK MANAGER - EXISTING STYLES
+================================= */
+
+#taskSection {
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.task-form,
+.task-list {
+    position: relative;
+    padding: 25px;
+
+    margin-bottom: 25px;
+
+    border: 2px solid white;
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+.task-form {
+    background: #fff1b9;
+    transform: rotate(-0.5deg);
+}
+
+.task-list {
+    background: #e8ddf7;
+    transform: rotate(0.3deg);
+}
+
+#tasksContainer {
+    display: grid;
+    gap: 15px;
+}
+
+/* =================================
+   SMALLER SCREENS
+================================= */
+
+@media (max-width: 850px) {
+
+    .auth-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 25px 0;
+    }
+
+    .welcome-panel {
+        text-align: center;
+        padding: 20px 10px;
+    }
+
+    .welcome-panel h1 {
+        font-size: 3.2rem;
+    }
+
+    .welcome-panel > p:not(.welcome-label) {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .welcome-decoration {
+        justify-content: center;
+    }
+
+    .auth-card-area {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .welcome-panel h1 {
+        font-size: 2.5rem;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-card h2 {
+        font-size: 1.5rem;
+    }
+}
+
+
+/* Password show/hide */
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 8px;
+
+    padding: 6px 8px;
+
+    background: transparent;
+    color: var(--primary);
+
+    box-shadow: none;
+    font-size: 12px;
+}
+
+.toggle-password:hover {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Forgot Password */
+
+.forgot-section {
+    background: #e8ddf7;
+}
+
+.forgot-password {
+    align-self: flex-end;
+    padding: 4px 0;
+    margin-top: 2px;
+
+    background: transparent;
+    color: var(--primary);
+
+    box-shadow: none;
+    font-size: 13px;
+}
+
+.forgot-password:hover {
+    background: transparent;
+    box-shadow: none;
+    text-decoration: underline;
+}
